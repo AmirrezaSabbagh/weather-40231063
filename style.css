@@ -1,0 +1,125 @@
+/* پایه: پالت محدود، خوانایی فارسی، فاصله‌ها و حالت فوکوس مشترک. */
+:root { color-scheme:light; --ink:#183b38; --muted:#526963; --line:#d5e0d9; --accent:#17645a; --surface:#fff; --paper:#f2f5f1; font-family:Tahoma,"Noto Sans Arabic",Arial,sans-serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body { margin:0; color:var(--ink); background:var(--paper); min-height:100vh; font-size:14px; line-height:1.75; }
+button,input { font:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:wait; opacity:.65; }
+button:focus-visible,input:focus-visible,a:focus-visible { outline:3px solid #bc6a21; outline-offset:3px; }
+h1,h2,h3,p { margin:0; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.skip-link { position:absolute; top:8px; right:12px; z-index:5; padding:8px 16px; background:white; color:var(--ink); transform:translateY(-160%); }
+.skip-link:focus { transform:none; }
+.shell { width:min(1136px,100%); margin:auto; padding:32px 28px 14px; }
+/* سربرگ: نشان اختصاصی، نام سایت و کنترل تغییر واحد دما. */
+.topbar,.brand { display:flex; align-items:center; gap:13px; }
+.topbar { justify-content:space-between; margin-bottom:24px; padding-bottom:21px; border-bottom:1px solid var(--line); }
+.brand-icon { display:grid; place-items:center; flex:none; width:48px; height:48px; border-radius:14px; background:var(--accent); color:#f8e6ab; }
+.brand-icon svg { width:32px; height:32px; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.brand h1 { font-size:25px; line-height:1.45; font-weight:700; }
+.brand p { font-size:12px; color:var(--muted); }
+.unit { display:flex; direction:ltr; align-items:center; gap:3px; padding:4px; background:#e4ece6; border:1px solid #d2dfd7; border-radius:12px; flex:none; }
+.unit span { display:grid; place-items:center; min-width:43px; min-height:36px; border-radius:8px; font-size:15px; font-weight:bold; color:#4e625b; }
+.unit:not(.fahrenheit) .unit-c,.unit.fahrenheit .unit-f { background:#fff; color:#155f54; box-shadow:0 1px 4px #163c3022; }
+/* جستجو: فرم برجسته، کنترل‌های قابل لمس و پیام‌های واضح. */
+.search-panel { margin-bottom:22px; }
+.search-panel h2 { font-size:16px; margin-bottom:10px; }
+form { display:flex; gap:10px; }
+.input-wrap { display:flex; gap:12px; align-items:center; flex:1; min-width:0; padding:0 15px; background:#fff; border:1px solid #c8d8cf; border-radius:12px; }
+.input-wrap span { display:flex; color:var(--muted); }
+.input-wrap svg { width:21px; height:21px; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.input-wrap input { width:100%; min-width:0; border:0; background:transparent; color:var(--ink); padding:14px 0; min-height:52px; font-size:16px; }
+.input-wrap input::placeholder { color:#647970; }
+.input-wrap:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px #17645a18; }
+.primary { border:1px solid transparent; border-radius:12px; background:var(--accent); color:#fff; padding:10px 32px; font-weight:bold; min-height:52px; }
+.primary:hover:not(:disabled) { background:#104e46; }
+.recent-section { margin-top:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.recent-section>span { font-size:12px; color:var(--muted); }
+.recent { display:flex; gap:7px; flex-wrap:wrap; }
+.recent button { color:#28594e; background:#e9efea; border:1px solid #d2dfd6; padding:6px 13px; min-height:36px; border-radius:8px; overflow-wrap:anywhere; }
+.recent button:hover:not(:disabled) { background:#dce9df; }
+.message { margin-top:12px; padding:12px 14px; border-radius:10px; background:#e0eee9; color:#21574d; overflow-wrap:anywhere; border-inline-start:3px solid #287b6d; }
+.message.error { background:#fff1ed; color:#922e24; border-color:#b74738; }
+.message.warning { background:#fff2d6; color:#735006; border-color:#ab781e; }
+.results-section { margin-top:16px; }
+.results-section h3 { font-size:14px; margin-bottom:8px; }
+.results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:8px; }
+.result { display:flex; flex-direction:column; text-align:right; background:#fff; border:1px solid var(--line); border-radius:11px; padding:12px 14px; color:var(--ink); overflow-wrap:anywhere; min-height:56px; }
+.result:hover:not(:disabled) { border-color:var(--accent); background:#e9f2ec; }
+.result small { color:var(--muted); }
+/* حالت اولیه: تصویر برداری سبک و بدون دادهٔ ساختگی. */
+.empty { background:#e8efea; border:1px solid #d5e1d8; border-radius:20px; text-align:center; padding:48px 20px 52px; }
+.empty-icon { width:146px; margin:0 auto 15px; }
+.empty-icon svg { display:block; width:100%; }
+.empty-sun { fill:#f4d78f; stroke:#9d7028; stroke-width:1.8; }
+.empty-rays { stroke:#9d7028; stroke-width:2; stroke-linecap:round; }
+.empty-cloud { fill:#f8faf6; stroke:#548276; stroke-width:2.2; }
+.empty h2 { font-size:23px; margin-bottom:6px; }
+.empty p { color:var(--muted); }
+/* کارت اصلی: چشم‌انداز برداری و رنگ‌های روز و شب تنها با کلاس CSS. */
+.current { position:relative; isolation:isolate; overflow:hidden; border-radius:20px; padding:26px 30px 24px; color:#fff; background:#174c49; }
+.current.day { background:linear-gradient(112deg,#31766d 0%,#1d5a55 42%,#143f3c 100%); }
+.current.night { background:linear-gradient(112deg,#374f77 0%,#243857 44%,#16263e 100%); }
+.sky { position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+.sky svg { display:block; width:100%; height:100%; }
+.sky-orbits { stroke:#fff; stroke-opacity:.12; stroke-width:1; }
+.sky-stars { fill:#fff; opacity:0; }
+.night .sky-stars { opacity:.65; }
+.sky-ridge { fill:#a9d8bd; opacity:.12; }
+.sky-hills { fill:#c4e0c3; opacity:.12; }
+.sky-front { fill:#123e3c; opacity:.25; }
+.night .sky-ridge { fill:#a8bedf; }.night .sky-hills { fill:#89a7cb; }.night .sky-front { fill:#142138; }
+.current-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.eyebrow { color:#d5ebe1; font-size:13px; }
+.current-top h2 { font-size:clamp(23px,3vw,34px); line-height:1.45; overflow-wrap:anywhere; }
+.observed { color:#e0eee9; font-size:12px; }
+.day-label { flex:none; border:1px solid #ffffff5c; background:#112d2b45; padding:4px 14px; border-radius:8px; font-size:13px; }
+.current-main { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:152px; margin:3px 0 15px; }
+.temperature { font-family:Arial,Tahoma,sans-serif; font-size:clamp(45px,7vw,86px); line-height:1.15; font-weight:700; letter-spacing:-2px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.condition { font-size:21px; color:#f1faf6; }
+.weather-icon { display:block; width:clamp(88px,19vw,196px); flex:none; margin-inline-end:11%; }
+.weather-icon svg,.forecast-symbol svg { display:block; width:100%; height:auto; overflow:visible; stroke-linecap:round; stroke-linejoin:round; stroke-width:2.2; }
+/* آیکون‌های وضعیت هوا: پالت مشترک SVG در کارت فعلی و پیش‌بینی. */
+.sun { fill:#f5d485; stroke:#a56f18; }.sun path { fill:none; }
+.moon { fill:#f7e6ac; stroke:#a88232; }
+.cloud { fill:#e7efef; stroke:#527d83; }
+.rain-lines,.snow-lines,.fog-lines { fill:none; stroke:#3f7f99; }
+.lightning { fill:#e5b54e; stroke:#9c6a1a; }
+.weather-icon .sun { stroke:#ffe5a0; fill:#f5d485; }.weather-icon .moon { stroke:#f9e6ac; }
+.weather-icon .cloud { stroke:#fff; fill:#e8f4f1; }.weather-icon .rain-lines,.weather-icon .snow-lines,.weather-icon .fog-lines { stroke:#c3e6ee; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #ffffff45; gap:0; padding-top:16px; }
+.metric { display:flex; gap:12px; align-items:center; padding:2px 18px; min-width:0; border-inline-start:1px solid #ffffff40; }
+.metric:first-child { padding-inline-start:0; border:0; }
+.metric>span { display:flex; flex:none; color:#d7eee7; }
+.metric svg { width:26px; height:26px; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.metric p { color:#deeee8; font-size:12px; }
+.metric strong { font-size:17px; display:block; text-align:right; overflow-wrap:anywhere; }
+/* منبع داده و پیش‌بینی: هفت ستون منظم با مقایسهٔ واضح دماها. */
+.source { color:#526963; font-size:12px; margin:9px 3px 25px; }
+.source.stale { color:#865600; font-weight:bold; }
+.section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:13px; }
+.section-heading h2 { font-size:21px; }
+.section-heading span { font-size:12px; color:var(--muted); }
+.forecast { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:9px; }
+.forecast-card { min-width:0; background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 8px 11px; text-align:center; }
+.forecast-card.today { border-color:#75a897; background:#e5f0e9; }
+.forecast-card h3 { font-size:14px; }
+.forecast-card time { display:block; color:var(--muted); font-size:12px; }
+.forecast-symbol { display:block; width:48px; margin:10px auto 4px; }
+.forecast-condition { font-size:12px; color:var(--muted); min-height:23px; overflow-wrap:anywhere; }
+.temps { display:flex; flex-direction:column; align-items:center; gap:4px; margin:9px 0 12px; }
+.temps span { display:flex; align-items:center; gap:5px; font-size:11px; color:var(--muted); }
+.temps strong { font-size:15px; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.temps .low strong { color:#436c80; }
+.rain { border-top:1px solid #d9e5e0; padding-top:8px; color:#28677b; font-size:12px; }
+/* پاورقی و چیدمان واکنش‌گرا؛ زیر ۶۰۰ پیکسل کارت‌ها زیر هم هستند. */
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px 12px; color:var(--muted); font-size:12px; margin:24px 0 0; padding:14px 2px; border-top:1px solid var(--line); }
+footer a { color:#17645a; text-underline-offset:3px; }
+@media (max-width:850px) { .shell { padding:22px 16px 10px; } .forecast { gap:5px; } .forecast-card { padding:10px 3px; } .current { padding:22px; } .temps span { flex-direction:column; gap:0; } }
+@media (max-width:599px) { .shell { padding:16px 14px 10px; } .topbar { gap:8px; margin-bottom:19px; padding-bottom:15px; } .brand { gap:8px; } .brand-icon { width:40px; height:40px; border-radius:10px; } .brand-icon svg { width:26px; height:26px; } .brand h1 { font-size:19px; } .brand p { font-size:10px; } .unit span { min-width:31px; min-height:34px; } .search-panel h2 { font-size:14px; } .primary { padding:8px 14px; } .input-wrap { padding:0 10px; gap:7px; } .input-wrap input { font-size:16px; } .recent button { min-height:44px; } .current { padding:18px; border-radius:16px; } .current-main { min-height:116px; margin:5px 0 12px; } .weather-icon { margin-inline-end:0; } .metrics { grid-template-columns:1fr; gap:0; padding-top:0; } .metric,.metric:first-child { padding:9px 0; border:0; border-top:1px solid #ffffff38; } .metric strong { font-size:15px; } .forecast { grid-template-columns:1fr; gap:8px; } .forecast-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); align-items:center; gap:5px; text-align:center; padding:11px 9px; } .forecast-symbol { width:42px; margin:0 auto 2px; } .temps { margin:0; } .temps span { flex-direction:row; } .rain { grid-column:1/-1; } .section-heading h2 { font-size:17px; } .section-heading span { font-size:11px; } }
+@media (max-width:350px) { .brand p { display:none; } .temperature { font-size:39px; } .weather-icon { width:78px; } .temps span { flex-direction:column; } }
+/* حرکت کوتاه تنها برای کاربری که کاهش حرکت را درخواست نکرده است. */
+@media (prefers-reduced-motion:no-preference) { button { transition:background .16s,border-color .16s,box-shadow .16s; } }
+/* در موبایل، برچسب و مقدار هر دما جدا می‌مانند تا متن‌های طولانی فشرده نشوند. */
+@media (max-width:599px) { .temps span { flex-direction:column; gap:0; } .temps { gap:3px; } .current-main>div { min-width:0; } .temperature { font-size:clamp(34px,10.5vw,47px); letter-spacing:-1px; } }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5f1">
+  <meta name="author" content="امیررضا صباغ - 40231063">
+  <title>هوای شهر من</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#search-title">رفتن به جستجو</a>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="6"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M7 7l3 3m12 12 3 3M7 25l3-3M22 10l3-3"/></svg></span><div><h1>هوای شهر من</h1><p>پیش‌بینی آب‌وهوا، در یک نگاه</p></div></div>
+      <button id="unit" class="unit" type="button" aria-label="تغییر واحد دما به فارنهایت"><span class="unit-c" dir="ltr">°C</span><span class="unit-f" dir="ltr">°F</span></button>
+    </header>
+    <section class="search-panel" aria-labelledby="search-title">
+      <h2 id="search-title">آب‌وهوای کدام شهر را می‌خواهید؟</h2>
+      <form id="search-form" novalidate>
+        <label class="sr-only" for="city">نام شهر</label>
+        <div class="input-wrap"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></span><input id="city" name="city" type="text" placeholder="مثلاً تهران یا Tabriz" autocomplete="off" dir="auto"></div>
+        <button id="search-button" class="primary" type="submit">جستجو</button>
+      </form>
+      <div id="recent-section" class="recent-section" hidden><span>شهرهای اخیر</span><div id="recent" class="recent"></div></div>
+      <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+      <section id="results-section" class="results-section" hidden aria-labelledby="results-title"><h3 id="results-title">شهر مورد نظر را انتخاب کنید</h3><div id="results" class="results"></div></section>
+    </section>
+    <section id="empty" class="empty"><div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 160 112" fill="none"><circle cx="99" cy="40" r="23" class="empty-sun"/><path d="M99 6v8m0 52v8M65 40h8m52 0h8M75 16l6 6m36 36 6 6m0-48-6 6" class="empty-rays"/><path d="M32 92a19 19 0 0 1-2-38 28 28 0 0 1 54-4 21 21 0 1 1 9 42Z" class="empty-cloud"/><path d="M13 105h130" class="empty-rays"/></svg></div><h2>از هوای امروز باخبر شوید</h2><p>نام یک شهر را وارد کنید تا هوای فعلی و پیش‌بینی هفت روز را ببینید.</p></section>
+    <section id="weather" aria-label="اطلاعات آب‌وهوا" hidden>
+      <article id="current" class="current day">
+        <div class="sky" aria-hidden="true"><svg viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" fill="none"><g class="sky-orbits"><circle cx="235" cy="118" r="80"/><circle cx="235" cy="118" r="112"/><circle cx="235" cy="118" r="146"/></g><g class="sky-stars"><circle cx="58" cy="48" r="2"/><circle cx="154" cy="55" r="2"/><circle cx="405" cy="45" r="2"/><circle cx="355" cy="98" r="3"/><circle cx="91" cy="133" r="2"/></g><path class="sky-ridge" d="M0 278 97 202 175 253 296 156 415 266 525 222 664 316 786 247 1000 333V420H0Z"/><path class="sky-hills" d="M0 312C130 254 192 357 345 303S570 312 698 342 885 280 1000 330V420H0Z"/><path class="sky-front" d="M0 370C135 320 229 390 410 348S697 394 827 355 940 350 1000 362V420H0Z"/></svg></div>
+        <div class="current-top"><div><p class="eyebrow">هوای فعلی</p><h2 id="location"></h2><p id="observed" class="observed"></p></div><span id="day-label" class="day-label"></span></div>
+        <div class="current-main"><div><div id="temperature" class="temperature" dir="ltr"></div><p id="condition" class="condition"></p></div><span id="current-icon" class="weather-icon" aria-hidden="true"></span></div>
+        <div class="metrics">
+          <div class="metric"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="16" r="3"/><path d="M9 13V5a3 3 0 0 1 6 0v8a6 6 0 1 1-6 0Z M12 9v5"/></svg></span><div><p>دمای احساسی</p><strong id="feels" dir="ltr"></strong></div></div>
+          <div class="metric"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C10 7 5 11 5 15a7 7 0 0 0 14 0c0-4-5-8-7-12Z M8 16a4 4 0 0 0 3 3"/></svg></span><div><p>رطوبت</p><strong id="humidity"></strong></div></div>
+          <div class="metric"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8h13a3 3 0 1 0-3-3M3 12h16a2 2 0 1 1-2 2M3 16h8a3 3 0 1 1-3 3"/></svg></span><div><p>سرعت باد</p><strong id="wind"></strong></div></div>
+        </div>
+      </article>
+      <p id="source" class="source" role="status" aria-live="polite"></p>
+      <section class="forecast-section" aria-labelledby="forecast-title">
+        <div class="section-heading"><h2 id="forecast-title">پیش‌بینی هفت روز</h2><span>امروز و شش روز آینده</span></div>
+        <div id="forecast" class="forecast"></div>
+      </section>
+    </section>
+    <footer><span>امیررضا صباغ · <bdi>40231063</bdi></span><span>داده‌های هواشناسی: <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" lang="en" dir="ltr">Open-Meteo</a></span></footer>
+  </main>
+</body>
+</html>
